@@ -2,18 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:gravity="center_horizontal"
-    android:layout_marginTop="5dp"
+    android:layout_marginTop="15dp"
     android:padding="16dp"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
-    <EditText
-        android:layout_marginTop="30dp"
-        android:id="@+id/txt_produto"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Digite o nome do produto"/>
 
     <Button
         android:id="@+id/btn_adicionar"
@@ -21,6 +14,15 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:text="Adicionar na lista"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total: R$0.00"
+        android:textSize="20sp"
+        android:id="@+id/txt_total"
+        android:padding="10dp"/>
+
 
     <ListView
         android:defaultFocusHighlightEnabled="true"
