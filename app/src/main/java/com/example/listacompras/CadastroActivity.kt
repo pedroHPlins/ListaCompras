@@ -31,6 +31,7 @@ class CadastroActivity : AppCompatActivity() {
         txt_valor = findViewById<EditText>(R.id.txt_preco)
         img_foto_produto = findViewById<ImageView>(R.id.img_produto)
 
+        val db = ListaComprasDatabase(this)
 
         btn_inserir.setOnClickListener {
 
@@ -39,8 +40,7 @@ class CadastroActivity : AppCompatActivity() {
             val valor = txt_valor.text.toString()
 
             if (produto.isNotEmpty() && qtd.isNotEmpty() && valor.isNotEmpty()) {
-                val prod = Produto(produto, qtd.toInt(), valor.toDouble(), imageBitMap)
-                produtosGlobal.add(prod)
+                db.addProduto(produto, qtd.toInt(), valor.toDouble(), imageBitMap)
 
                 txt_produto.text.clear()
                 txt_qtd.text.clear()

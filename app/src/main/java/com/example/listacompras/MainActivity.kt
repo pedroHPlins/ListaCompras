@@ -23,18 +23,26 @@ class MainActivity : AppCompatActivity() {
         listView_produtos = findViewById<ListView>(R.id.list_view_produtos)
         txt_total = findViewById<TextView>(R.id.txt_total)
 
+        val db = ListaComprasDatabase(this)
+
+        listarProdutos(this)
+
         val produtosAdapter = ProdutoAdapter(this)
         listView_produtos.adapter = produtosAdapter
         produtosAdapter.addAll(produtosGlobal)
+
+
 
         btn_adicionar.setOnClickListener{
            val intent = Intent(this, CadastroActivity::class.java)
             startActivity(intent)
         }
 
+
         listView_produtos.setOnItemLongClickListener { adapterView, view, i, l ->
             val item = produtosAdapter.getItem(i)
             produtosAdapter.remove(item)
+            db.deleteProduto(item?.id!!)
             true
         }
 
@@ -43,7 +51,9 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         val adapter = listView_produtos.adapter as ProdutoAdapter
-        val	f	=	NumberFormat.getCurrencyInstance(Locale("pt", "br"))
+        val    f    =    NumberFormat.getCurrencyInstance(Locale("pt", "br"))
+
+        listarProdutos(this)
 
         adapter.clear()
         adapter.addAll(produtosGlobal)
